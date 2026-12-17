@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng Sinh Nhật Dương 18.12.2026</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Fonts: Dancing Script (viết tay) & Quicksand (tròn trịa, dễ thương) -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tải thư viện Canvas Confetti cho hiệu ứng pháo giấy -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #ffe4e6 0%, #fecdd3 50%, #fce7f3 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+        }
+
+        .font-handwriting {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Hiệu ứng chữ phát sáng & lấp lánh */
+        .glow-text {
+            text-shadow: 0 0 10px rgba(244, 63, 94, 0.5), 0 0 20px rgba(251, 113, 133, 0.4);
+            animation: pulseGlow 2.5s infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: scale(1); text-shadow: 0 0 8px rgba(244, 63, 94, 0.4); }
+            100% { transform: scale(1.03); text-shadow: 0 0 18px rgba(244, 63, 94, 0.8), 0 0 30px rgba(251, 113, 133, 0.6); }
+        }
+
+        /* Hiệu ứng tim/bong bóng bay nền */
+        .floating-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .float-item {
+            position: absolute;
+            bottom: -50px;
+            opacity: 0.7;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Hiệu ứng khung thiệp 3D & Chuyển trang */
+        .card-container {
+            perspective: 1500px;
+            width: 92%;
+            max-width: 440px;
+            min-height: 540px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .card-page {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(145deg, #fffdf9 0%, #fff1f2 100%);
+            border-radius: 24px 28px 28px 24px;
+            box-shadow:
+                -8px 0 18px rgba(225, 29, 72, 0.08) inset,
+                0 22px 50px rgba(190, 18, 60, 0.18),
+                0 0 0 1px rgba(244, 114, 182, 0.25);
+            padding: 2.25rem 1.75rem 1.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            transition: all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-origin: left center;
+            backface-visibility: hidden;
+            opacity: 0;
+            pointer-events: none;
+            transform: rotateY(-15deg) scale(0.95) translateX(20px);
+            overflow: visible;
+        }
+
+        /* Viền chỉ vàng sang trọng bên trong tấm thiệp */
+        .card-page::before {
+            content: '';
+            position: absolute;
+            inset: 10px;
+            border: 1.5px dashed rgba(217, 119, 6, 0.35);
+            border-radius: 18px;
+            pointer-events: none;
+        }
+
+        /* Gáy thiệp gấp bên trái tạo cảm giác thiệp thật */
+        .card-page::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 14px;
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, rgba(225, 29, 72, 0.12), transparent);
+            pointer-events: none;
+        }
+
+        /* Nơ lụa trang trí ở đỉnh thiệp */
+        .card-ribbon-top {
+            position: absolute;
+            top: -28px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 30;
+            filter: drop-shadow(0 6px 8px rgba(190, 18, 60, 0.28));
+            pointer-events: none;
+        }
+
+        /* Hoa hồng trang trí ở các góc thiệp */
+        .rose-corner {
+            position: absolute;
+            font-size: 1.75rem;
+            pointer-events: none;
+            z-index: 25;
+            filter: drop-shadow(0 4px 6px rgba(190, 18, 60, 0.2));
+        }
+
+        .card-page.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: rotateY(0deg) scale(1) translateX(0);
+            z-index: 20;
+        }
+
+        .card-page.prev {
+            opacity: 0;
+            transform: rotateY(15deg) scale(0.95) translateX(-30px);
+            z-index: 10;
+        }
+
+        /* Nút bấm dễ thương */
+        .btn-love {
+            background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
+            box-shadow: 0 10px 20px -5px rgba(225, 29, 72, 0.4);
+            transition: all 0.3s ease;
+        }
+        .btn-love:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 14px 24px -5px rgba(225, 29, 72, 0.55);
+        }
+        .btn-love:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        /* Hiệu ứng nảy nhẹ cho icon đồ ăn */
+        .bounce-slow {
+            animation: bounceSlow 2.5s infinite ease-in-out;
+        }
+        @keyframes bounceSlow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+
+        /* Hiệu ứng 3D xoay vòng cho modal món ăn */
+        .spin-3d-wrapper {
+            perspective: 900px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 150px;
+        }
+        .spin-3d-item {
+            transform-style: preserve-3d;
+            animation: spin3D 6s linear infinite;
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        @keyframes spin3D {
+            0% { transform: rotateY(0deg) rotateX(6deg); }
+            50% { transform: rotateY(180deg) rotateX(-6deg); }
+            100% { transform: rotateY(360deg) rotateX(6deg); }
+        }
+
+        /* Hiệu ứng ngọn lửa nến lung linh */
+        .candle-flame {
+            animation: flicker 0.35s infinite alternate;
+            transform-origin: bottom center;
+        }
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-3deg); opacity: 0.9; }
+            100% { transform: scale(1.15) rotate(3deg); opacity: 1; }
+        }
+
+        /* Hiệu ứng ăn bánh / hút nước */
+        .action-bounce {
+            animation: actionPop 0.5s ease;
+        }
+        @keyframes actionPop {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.18) rotate(-8deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Nền tim và hoa bay lơ lửng -->
+    <div class="floating-bg" id="floatingBg"></div>
+
+    <!-- Khung chứa thiệp -->
+    <div class="card-container" id="cardContainer">
+
+        <!-- TRANG 0: BÌA THIỆP (Hiện tên Dương & hiệu ứng chúc mừng) -->
+        <div class="card-page active border-2 border-amber-300/60" id="page-0">
+            <!-- Chiếc nơ lụa đỏ hồng đính trên đỉnh thiệp -->
+            <div class="card-ribbon-top">
+                <svg width="110" height="62" viewBox="0 0 110 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Đuôi nơ -->
+                    <path d="M48 34 L28 58 L39 54 L44 60 L54 36 Z" fill="#e11d48"/>
+                    <path d="M62 34 L82 58 L71 54 L66 60 L56 36 Z" fill="#be123c"/>
+                    <!-- Cánh nơ trái & phải -->
+                    <path d="M52 28 C28 6, 4 12, 10 30 C15 44, 38 38, 52 32 Z" fill="url(#ribbonGradL)"/>
+                    <path d="M58 28 C82 6, 106 12, 100 30 C95 44, 72 38, 58 32 Z" fill="url(#ribbonGradR)"/>
+                    <!-- Nếp gấp trong cánh nơ -->
+                    <path d="M48 29 C30 16, 18 20, 20 28 C22 35, 36 33, 48 31 Z" fill="#fb7185" opacity="0.65"/>
+                    <path d="M62 29 C80 16, 92 20, 90 28 C88 35, 74 33, 62 31 Z" fill="#fb7185" opacity="0.65"/>
+                    <!-- Nút thắt giữa -->
+                    <rect x="46" y="21" width="18" height="17" rx="6" fill="url(#knotGrad)"/>
+                    <defs>
+                        <linearGradient id="ribbonGradL" x1="10" y1="12" x2="52" y2="36" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#fb7185"/>
+                            <stop offset="1" stop-color="#e11d48"/>
+                        </linearGradient>
+                        <linearGradient id="ribbonGradR" x1="100" y1="12" x2="58" y2="36" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#f43f5e"/>
+                            <stop offset="1" stop-color="#be123c"/>
+                        </linearGradient>
+                        <linearGradient id="knotGrad" x1="46" y1="21" x2="64" y2="38" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#fda4af"/>
+                            <stop offset="0.5" stop-color="#e11d48"/>
+                            <stop offset="1" stop-color="#9f1239"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+
+            <!-- Hoa hồng trang trí ở 4 góc bìa thiệp -->
+            <span class="rose-corner -top-2 -left-2 -rotate-12">🌹</span>
+            <span class="rose-corner -top-2 -right-2 rotate-12">🌹</span>
+            <span class="rose-corner -bottom-2 -left-2 -rotate-45">🌸</span>
+            <span class="rose-corner -bottom-2 -right-2 rotate-45">🌸</span>
+
+            <div class="w-full flex justify-between items-center text-rose-400 text-xs font-semibold tracking-widest uppercase pt-3">
+                <span>Special Day</span>
+                <span>18 • 12 • 2026</span>
+            </div>
+
+            <div class="my-auto flex flex-col items-center space-y-3">
+                <div class="text-5xl mb-1 bounce-slow">🎂</div>
+                <p class="text-rose-500 font-semibold tracking-wide text-sm uppercase animate-pulse">
+                    Happy Birthday To
+                </p>
+                <h1 class="font-handwriting text-7xl text-rose-600 glow-text my-1">
+                    Dương
+                </h1>
+                <div class="flex items-center gap-2 my-1">
+                    <div class="w-10 h-0.5 bg-gradient-to-r from-transparent to-amber-400 rounded-full"></div>
+                    <span class="text-rose-500 text-sm">🌹</span>
+                    <div class="w-10 h-0.5 bg-gradient-to-l from-transparent to-amber-400 rounded-full"></div>
+                </div>
+                <p class="text-gray-600 text-sm px-4 leading-relaxed">
+                    Hôm nay là một ngày thật đặc biệt vì có sự xuất hiện của một cô gái tuyệt vời như cậu!
+                </p>
+            </div>
+
+            <button onclick="openCard()" class="btn-love w-full py-3.5 px-6 rounded-full text-white font-bold text-base flex items-center justify-center gap-2 cursor-pointer">
+                <span>Mở thiệp ngay</span>
+                <span class="text-xl">💌</span>
+            </button>
+        </div>
+
+        <!-- TRANG 1: LỜI CHÚC SINH NHẬT -->
+        <div class="card-page" id="page-1">
+            <span class="rose-corner -top-2 -right-2 rotate-12 text-2xl">🌹</span>
+            <div class="w-full flex justify-between items-center text-rose-400 text-xs font-semibold">
+                <span>Trang 1 / 4</span>
+                <span>✨ Lời chúc</span>
+            </div>
+
+            <div class="my-auto space-y-4 px-2">
+                <div class="text-5xl mb-2">🎉💖</div>
+                <h2 class="font-handwriting text-4xl text-rose-600">Gửi Dương thân yêu,</h2>
+                <p class="text-gray-700 text-sm sm:text-base leading-relaxed">
+                    Chúc mừng sinh nhật tuổi mới nha! Chúc cậu luôn thật nhiều sức khỏe, lúc nào cũng rạng rỡ, tươi cười và hạnh phúc nhất.
+                </p>
+                <p class="text-gray-700 text-sm sm:text-base leading-relaxed">
+                    Mong rằng mọi điều ước của cậu trong ngày <b>18.12.2026</b> này đều sẽ trở thành hiện thực. Cứ luôn là cô gái đáng yêu, dịu dàng và tỏa sáng theo cách riêng của mình nhé!
+                </p>
+                <div class="inline-block bg-rose-50 text-rose-500 text-xs font-semibold px-4 py-2 rounded-full border border-rose-200 mt-2">
+                    "Tuổi mới thật nhiều niềm vui nha!" 🌸
+                </div>
+            </div>
+
+            <div class="w-full flex justify-between gap-3">
+                <button onclick="goToPage(0)" class="px-4 py-2.5 rounded-full bg-rose-50 text-rose-500 font-semibold text-sm hover:bg-rose-100 transition cursor-pointer">
+                    ← Bìa
+                </button>
+                <button onclick="goToPage(2)" class="btn-love flex-1 py-2.5 px-6 rounded-full text-white font-semibold text-sm cursor-pointer">
+                    Trang tiếp theo →
+                </button>
+            </div>
+        </div>
+
+        <!-- TRANG 2: NHỮNG CÂU Ý NGHĨA -->
+        <div class="card-page" id="page-2">
+            <span class="rose-corner -top-2 -right-2 rotate-12 text-2xl">🌹</span>
+            <div class="w-full flex justify-between items-center text-rose-400 text-xs font-semibold">
+                <span>Trang 2 / 4</span>
+                <span>🌷 Điều ý nghĩa</span>
+            </div>
+
+            <div class="my-auto space-y-4 w-full">
+                <div class="text-4xl">✨🌙</div>
+                <h2 class="font-handwriting text-3xl sm:text-4xl text-rose-600">Vài điều muốn nhắn gửi...</h2>
+                
+                <div class="space-y-3 text-left">
+                    <div class="bg-pink-50/80 p-3.5 rounded-2xl border border-pink-100 shadow-sm">
+                        <p class="text-gray-700 text-xs sm:text-sm italic leading-relaxed">
+                            "Cảm ơn vì cậu đã luôn là chính mình. Thế giới này rộng lớn lắm, nhưng gặp được Dương quả thật là một điều may mắn."
+                        </p>
+                    </div>
+                    <div class="bg-rose-50/80 p-3.5 rounded-2xl border border-rose-100 shadow-sm">
+                        <p class="text-gray-700 text-xs sm:text-sm italic leading-relaxed">
+                            "Nếu có ngày nào đó cảm thấy mệt mỏi, đừng quên rằng luôn có một người ở đây sẵn sàng lắng nghe và ủng hộ cậu."
+                        </p>
+                    </div>
+                    <div class="bg-amber-50/80 p-3.5 rounded-2xl border border-amber-100 shadow-sm">
+                        <p class="text-gray-700 text-xs sm:text-sm italic leading-relaxed">
+                            "Chúc cậu những năm tháng sau này đều bình an, gặp nhiều người tốt và nhận lại thật nhiều yêu thương."
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="w-full flex justify-between gap-3">
+                <button onclick="goToPage(1)" class="px-4 py-2.5 rounded-full bg-rose-50 text-rose-500 font-semibold text-sm hover:bg-rose-100 transition cursor-pointer">
+                    ← Trước
+                </button>
+                <button onclick="goToPage(3)" class="btn-love flex-1 py-2.5 px-6 rounded-full text-white font-semibold text-sm cursor-pointer">
+                    Món ngon đang đợi →
+                </button>
+            </div>
+        </div>
+
+        <!-- TRANG 3: ĐỒ ĂN & NƯỚC UỐNG -->
+        <div class="card-page" id="page-3">
+            <span class="rose-corner -top-2 -right-2 rotate-12 text-2xl">🌹</span>
+            <div class="w-full flex justify-between items-center text-rose-400 text-xs font-semibold">
+                <span>Trang 3 / 4</span>
+                <span>🍰 Tiệc sinh nhật</span>
+            </div>
+
+            <div class="my-auto w-full space-y-4">
+                <h2 class="font-handwriting text-4xl text-rose-600">Tiệc ngọt cho Dương nè!</h2>
+                <p class="text-gray-600 text-xs sm:text-sm px-2">
+                    Sinh nhật thì không thể thiếu đồ ăn ngon và nước uống xịn rồi. Mời công chúa thưởng thức online trước nha 😋
+                </p>
+
+                <!-- Lưới đồ ăn & nước uống dễ thương -->
+                <div class="grid grid-cols-2 gap-3 w-full pt-2">
+                    <button onclick="openFoodModal('cake')" class="bg-white p-3 rounded-2xl border border-rose-100 shadow-sm flex flex-col items-center bounce-slow cursor-pointer hover:border-rose-400 hover:shadow-md transition">
+                        <span class="text-4xl mb-1">🎂</span>
+                        <span class="text-xs font-bold text-gray-700">Bánh kem dâu</span>
+                        <span class="text-[10px] text-rose-400">Bấm để thổi nến & ăn</span>
+                    </button>
+                    <button onclick="openFoodModal('boba')" class="bg-white p-3 rounded-2xl border border-rose-100 shadow-sm flex flex-col items-center bounce-slow delay-1 cursor-pointer hover:border-rose-400 hover:shadow-md transition">
+                        <span class="text-4xl mb-1">🧋</span>
+                        <span class="text-xs font-bold text-gray-700">Trà sữa full topping</span>
+                        <span class="text-[10px] text-rose-400">Bấm để hút một ngụm</span>
+                    </button>
+                    <button onclick="openFoodModal('pizza')" class="bg-white p-3 rounded-2xl border border-rose-100 shadow-sm flex flex-col items-center bounce-slow delay-2 cursor-pointer hover:border-rose-400 hover:shadow-md transition">
+                        <span class="text-4xl mb-1">🍕</span>
+                        <span class="text-xs font-bold text-gray-700">Pizza nóng hổi</span>
+                        <span class="text-[10px] text-rose-400">Bấm để xem 3D</span>
+                    </button>
+                    <button onclick="openFoodModal('icecream')" class="bg-white p-3 rounded-2xl border border-rose-100 shadow-sm flex flex-col items-center bounce-slow delay-3 cursor-pointer hover:border-rose-400 hover:shadow-md transition">
+                        <span class="text-4xl mb-1">🍦</span>
+                        <span class="text-xs font-bold text-gray-700">Kem mát lạnh</span>
+                        <span class="text-[10px] text-rose-400">Bấm để xem 3D</span>
+                    </button>
+                </div>
+
+                <p class="text-[11px] text-rose-500 font-medium bg-rose-50 py-2 px-3 rounded-xl">
+                    💡 P/s: Hôm nào rảnh đi ăn thật với tớ nha, tớ bao hết!
+                </p>
+            </div>
+
+            <div class="w-full flex justify-between gap-3">
+                <button onclick="goToPage(2)" class="px-4 py-2.5 rounded-full bg-rose-50 text-rose-500 font-semibold text-sm hover:bg-rose-100 transition cursor-pointer">
+                    ← Trước
+                </button>
+                <button onclick="goToPage(4)" class="btn-love flex-1 py-2.5 px-6 rounded-full text-white font-semibold text-sm cursor-pointer">
+                    Trang cuối đặc biệt →
+                </button>
+            </div>
+        </div>
+
+        <!-- TRANG 4: HY VỌNG VỀ MỘT TÌNH YÊU ĐẸP -->
+        <div class="card-page border-2 border-amber-300/70" id="page-4">
+            <span class="rose-corner -top-2 -left-2 -rotate-12 text-2xl">🌹</span>
+            <span class="rose-corner -top-2 -right-2 rotate-12 text-2xl">🌹</span>
+            <div class="w-full flex justify-between items-center text-rose-400 text-xs font-semibold">
+                <span>Trang 4 / 4</span>
+                <span>❤️ Gửi trọn yêu thương</span>
+            </div>
+
+            <div class="my-auto space-y-4 px-2">
+                <div class="text-6xl animate-bounce">💗</div>
+                <h2 class="font-handwriting text-4xl sm:text-5xl text-rose-600 glow-text">
+                    Hy vọng...
+                </h2>
+                <p class="text-gray-700 text-sm sm:text-base leading-relaxed">
+                    Nhân ngày sinh nhật của cậu, ngoài những lời chúc tốt đẹp nhất, tớ còn có một điều ước nhỏ...
+                </p>
+                <div class="bg-gradient-to-br from-rose-50 to-pink-50 p-4 rounded-2xl border border-rose-200 shadow-inner">
+                    <p class="text-rose-600 font-semibold text-sm sm:text-base leading-relaxed">
+                        Hy vọng trong chặng đường sắp tới, chúng ta có thể tìm hiểu nhau nhiều hơn và cùng nhau viết nên một <span class="underline decoration-rose-400">tình yêu thật đẹp</span>. 
+                    </p>
+                </div>
+                <p class="text-gray-600 text-xs sm:text-sm italic">
+                    "Happy Birthday, Dương! Cảm ơn cậu đã đọc đến những dòng cuối cùng này."
+                </p>
+            </div>
+
+            <div class="w-full flex flex-col gap-2">
+                <button onclick="celebrateFinal()" class="btn-love w-full py-3 rounded-full text-white font-bold text-sm flex items-center justify-center gap-2 cursor-pointer">
+                    <span>Thả tim chúc mừng</span>
+                    <span>🥰✨</span>
+                </button>
+                <button onclick="goToPage(0)" class="text-xs text-rose-400 hover:text-rose-600 font-semibold py-1 cursor-pointer transition">
+                    ↺ Xem lại từ đầu
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Modal 3D tương tác Đồ ăn & Nước uống -->
+    <div id="foodModal" class="fixed inset-0 bg-black/45 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 w-full max-w-sm shadow-2xl border-2 border-rose-200 text-center relative">
+            <button onclick="closeFoodModal()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-rose-50 text-rose-500 font-bold hover:bg-rose-100 transition cursor-pointer">✕</button>
+            
+            <h3 id="modalTitle" class="font-handwriting text-3xl text-rose-600 mb-1"></h3>
+            <p id="modalSubtitle" class="text-xs text-gray-500 mb-3"></p>
+
+            <!-- Vùng hiển thị 3D xoay vòng -->
+            <div class="spin-3d-wrapper bg-gradient-to-b from-rose-50/70 to-pink-50/70 rounded-2xl py-4 mb-4 border border-rose-100">
+                <div id="modal3DContent" class="spin-3d-item"></div>
+            </div>
+
+            <!-- Ô nhập điều ước (chỉ hiện cho bánh kem) -->
+            <div id="wishSection" class="hidden mb-3">
+                <input id="wishInput" type="text" placeholder="Dương hãy nhập điều ước sinh nhật..." class="w-full px-3 py-2 text-xs rounded-xl border border-rose-200 focus:outline-none focus:border-rose-400 text-center">
+            </div>
+
+            <!-- Thanh hiển thị lượng còn lại -->
+            <div class="w-full max-w-[220px] mx-auto mb-3">
+                <div class="flex justify-between text-[10px] font-semibold text-rose-500 mb-1">
+                    <span id="portionLabel">Còn lại</span>
+                    <span id="portionPercent">100%</span>
+                </div>
+                <div class="w-full h-2.5 bg-rose-100 rounded-full overflow-hidden">
+                    <div id="portionBar" class="h-full bg-gradient-to-r from-rose-400 to-pink-500 rounded-full transition-all duration-300" style="width: 100%;"></div>
+                </div>
+            </div>
+
+            <p id="modalFeedback" class="text-xs font-semibold text-rose-500 min-h-[20px] mb-3"></p>
+
+            <!-- Nút hành động tương tác -->
+            <div id="modalActions" class="flex flex-wrap gap-2 justify-center"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentPage = 0;
+        let candleLit = true;
+        let currentFoodType = '';
+        let foodPortion = 100;
+
+        // Tạo hiệu ứng tim và hoa bay lơ lửng ở nền
+        function createFloatingHearts() {
+            const bg = document.getElementById('floatingBg');
+            if (!bg) return;
+            const symbols = ['💖', '🌸', '✨', '💕', '🎈', '💗'];
+            for (let i = 0; i < 18; i++) {
+                const item = document.createElement('div');
+                item.className = 'float-item';
+                item.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                item.style.left = Math.random() * 100 + 'vw';
+                item.style.fontSize = (Math.random() * 16 + 14) + 'px';
+                item.style.animationDuration = (Math.random() * 6 + 7) + 's';
+                item.style.animationDelay = (Math.random() * 5) + 's';
+                bg.appendChild(item);
+            }
+        }
+
+        // Hiệu ứng bắn pháo giấy (confetti)
+        function fireConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#e11d48', '#fb7185', '#fbcfe8', '#fde047', '#ffffff']
+                });
+            }
+        }
+
+        // Chuyển trang với hiệu ứng mượt mà
+        function goToPage(pageIndex) {
+            const pages = document.querySelectorAll('.card-page');
+            pages.forEach((page, index) => {
+                page.classList.remove('active', 'prev');
+                if (index === pageIndex) {
+                    page.classList.add('active');
+                } else if (index < pageIndex) {
+                    page.classList.add('prev');
+                }
+            });
+            currentPage = pageIndex;
+        }
+
+        // Hàm mở thiệp từ trang bìa
+        function openCard() {
+            fireConfetti();
+            goToPage(1);
+        }
+
+        // Hiệu ứng khi bấm nút ở trang cuối
+        function celebrateFinal() {
+            const duration = 2000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                if (typeof confetti === 'function') {
+                    confetti({
+                        particleCount: 5,
+                        angle: 60,
+                        spread: 55,
+                        origin: { x: 0 },
+                        colors: ['#e11d48', '#fb7185', '#fbcfe8']
+                    });
+                    confetti({
+                        particleCount: 5,
+                        angle: 120,
+                        spread: 55,
+                        origin: { x: 1 },
+                        colors: ['#e11d48', '#fb7185', '#fbcfe8']
+                    });
+                }
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        // Khởi chạy khi tải xong trang
+        window.onload = function() {
+            createFloatingHearts();
+        };
+
+        // Mở modal 3D cho từng món ăn / nước uống
+        function openFoodModal(type) {
+            const modal = document.getElementById('foodModal');
+            const title = document.getElementById('modalTitle');
+            const subtitle = document.getElementById('modalSubtitle');
+            const content = document.getElementById('modal3DContent');
+            const wishSection = document.getElementById('wishSection');
+            const feedback = document.getElementById('modalFeedback');
+            const actions = document.getElementById('modalActions');
+
+            currentFoodType = type;
+            foodPortion = 100;
+            updatePortionUI();
+
+            feedback.innerText = '';
+            wishSection.classList.add('hidden');
+            actions.innerHTML = '';
+
+            if (type === 'cake') {
+                candleLit = true;
+                title.innerText = 'Bánh Kem Dâu 3D';
+                subtitle.innerText = 'Có nến lung linh, muỗng & dĩa sẵn sàng rồi nè!';
+                renderCake3D();
+                wishSection.classList.remove('hidden');
+                actions.innerHTML = `
+                    <button onclick="blowCandle()" class="btn-love px-4 py-2 rounded-full text-white text-xs font-bold cursor-pointer">🌬️ Thổi nến & Ước</button>
+                    <button onclick="eatFood('cake')" class="px-4 py-2 rounded-full bg-rose-100 text-rose-600 text-xs font-bold hover:bg-rose-200 transition cursor-pointer">🥄 Ăn bánh</button>
+                `;
+            } else if (type === 'boba') {
+                title.innerText = 'Trà Sữa Full Topping';
+                subtitle.innerText = 'Có ống hút kế bên để Dương hút một ngụm nè!';
+                content.innerHTML = `
+                    <div class="flex items-end gap-2 relative" id="bobaStage">
+                        <span id="bobaVisual" class="text-7xl drop-shadow-md transition-all duration-300 inline-block origin-bottom">🧋</span>
+                        <span class="text-5xl -rotate-12 transform origin-bottom" title="Ống hút">🥤</span>
+                    </div>
+                `;
+                actions.innerHTML = `
+                    <button onclick="drinkBoba()" class="btn-love px-5 py-2.5 rounded-full text-white text-xs font-bold cursor-pointer">🥤 Hút một ngụm</button>
+                `;
+            } else if (type === 'pizza') {
+                title.innerText = 'Pizza Nóng Hổi';
+                subtitle.innerText = 'Xoay 360° thơm phức luôn nha!';
+                content.innerHTML = `<span id="pizzaStage" class="text-8xl drop-shadow-md transition-all duration-300 inline-block">🍕</span>`;
+                actions.innerHTML = `
+                    <button onclick="eatFood('pizza')" class="btn-love px-5 py-2.5 rounded-full text-white text-xs font-bold cursor-pointer">😋 Cắn một miếng</button>
+                `;
+            } else if (type === 'icecream') {
+                title.innerText = 'Kem Mát Lạnh';
+                subtitle.innerText = 'Ngọt mát tan chảy mọi muộn phiền!';
+                content.innerHTML = `<span id="iceStage" class="text-8xl drop-shadow-md transition-all duration-300 inline-block">🍦</span>`;
+                actions.innerHTML = `
+                    <button onclick="eatFood('icecream')" class="btn-love px-5 py-2.5 rounded-full text-white text-xs font-bold cursor-pointer">😋 Thưởng thức</button>
+                `;
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function updatePortionUI() {
+            const bar = document.getElementById('portionBar');
+            const percent = document.getElementById('portionPercent');
+            const label = document.getElementById('portionLabel');
+            if (bar) bar.style.width = foodPortion + '%';
+            if (percent) percent.innerText = foodPortion + '%';
+            if (label) label.innerText = currentFoodType === 'boba' ? 'Lượng trà sữa' : 'Phần bánh còn lại';
+        }
+
+        function renderCake3D() {
+            const content = document.getElementById('modal3DContent');
+            content.innerHTML = `
+                <div class="flex flex-col items-center relative" id="cakeStage">
+                    <div class="flex items-center justify-center mb-[-12px] z-10 h-10">
+                        ${candleLit ? `<span class="text-3xl candle-flame">🔥</span>` : `<span class="text-2xl opacity-70">💨</span>`}
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="text-4xl" title="Muỗng">🥄</span>
+                        <span id="cakeVisual" class="text-8xl drop-shadow-lg transition-all duration-300 inline-block">🎂</span>
+                        <span class="text-4xl" title="Dĩa">🍽️</span>
+                    </div>
+                </div>
+            `;
+            applyVisualPortion('cake');
+        }
+
+        function applyVisualPortion(type) {
+            const visualId = type === 'cake' ? 'cakeVisual' : type === 'boba' ? 'bobaVisual' : type === 'pizza' ? 'pizzaStage' : 'iceStage';
+            const visual = document.getElementById(visualId);
+            if (!visual) return;
+
+            if (foodPortion <= 0) {
+                visual.style.opacity = '0.2';
+                visual.style.transform = 'scale(0.35)';
+            } else {
+                const scale = 0.4 + (foodPortion / 100) * 0.6;
+                const opacity = 0.45 + (foodPortion / 100) * 0.55;
+                visual.style.opacity = opacity;
+                visual.style.transform = type === 'boba' ? `scaleY(${scale})` : `scale(${scale})`;
+            }
+        }
+
+        function blowCandle() {
+            const wish = document.getElementById('wishInput').value.trim();
+            const feedback = document.getElementById('modalFeedback');
+            if (!candleLit) {
+                feedback.innerText = 'Nến tắt rồi nè! Điều ước của Dương chắc chắn sẽ thành hiện thực ✨';
+                return;
+            }
+            candleLit = false;
+            renderCake3D();
+            fireConfetti();
+            feedback.innerText = wish
+                ? `Đã thổi nến! Chúc điều ước "${wish}" của Dương thành sự thật 💖`
+                : 'Phù~~ Đã thổi nến! Chúc mọi điều ước của Dương đều thành hiện thực 💖';
+        }
+
+        function eatFood(type) {
+            const feedback = document.getElementById('modalFeedback');
+            const stageId = type === 'cake' ? 'cakeStage' : type === 'pizza' ? 'pizzaStage' : 'iceStage';
+            const el = document.getElementById(stageId);
+
+            if (foodPortion <= 0) {
+                feedback.innerText = 'Ăn hết sạch rồi nè! Bấm mở lại món này để lấy phần mới nha 😋';
+                return;
+            }
+
+            foodPortion = Math.max(0, foodPortion - 25);
+            updatePortionUI();
+            applyVisualPortion(type);
+
+            if (el) {
+                el.classList.remove('action-bounce');
+                void el.offsetWidth;
+                el.classList.add('action-bounce');
+            }
+
+            if (foodPortion === 0) {
+                fireConfetti();
+                feedback.innerText = 'Hết sạch rồi! Dương ăn ngon miệng quá đi 🥰';
+                const actions = document.getElementById('modalActions');
+                actions.innerHTML = `<button onclick="openFoodModal('${type}')" class="btn-love px-5 py-2 rounded-full text-white text-xs font-bold cursor-pointer">🔄 Lấy phần mới</button>`;
+                return;
+            }
+
+            if (type === 'cake') {
+                feedback.innerText = `Ngon quáaa! Bánh còn ${foodPortion}% thôi nè 🥄🍰`;
+            } else if (type === 'pizza') {
+                feedback.innerText = `Giòn rụm, béo ngậy! Pizza còn ${foodPortion}% nha 😋`;
+            } else {
+                feedback.innerText = `Mát lạnh ngọt ngào! Kem còn ${foodPortion}% 🍦✨`;
+            }
+        }
+
+        function drinkBoba() {
+            const feedback = document.getElementById('modalFeedback');
+            const el = document.getElementById('bobaStage');
+
+            if (foodPortion <= 0) {
+                feedback.innerText = 'Hút hết sạch rồi nè! Gọi ly mới nha 🧋';
+                return;
+            }
+
+            foodPortion = Math.max(0, foodPortion - 25);
+            updatePortionUI();
+            applyVisualPortion('boba');
+
+            if (el) {
+                el.classList.remove('action-bounce');
+                void el.offsetWidth;
+                el.classList.add('action-bounce');
+            }
+
+            if (foodPortion === 0) {
+                fireConfetti();
+                feedback.innerText = 'Rột rột... Hết sạch ly trà sữa rồi! Ngon quá đi 🧋✨';
+                const actions = document.getElementById('modalActions');
+                actions.innerHTML = `<button onclick="openFoodModal('boba')" class="btn-love px-5 py-2 rounded-full text-white text-xs font-bold cursor-pointer">🔄 Gọi ly mới</button>`;
+                return;
+            }
+
+            feedback.innerText = `Rột rột... Trân châu dai ngon! Còn ${foodPortion}% ly nè 🧋😋`;
+        }
+
+        function closeFoodModal() {
+            const modal = document.getElementById('foodModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
+</body>
+</html>
